@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Environments / editors
+.env
+.venv/
+.vscode/
+.idea/
+.DS_Store
+
+# Datasets are downloaded, not committed (see README)
+datasets/*
+!datasets/.gitkeep
+
+# Run outputs
+results/
+exps/
+_plots/
+lightning_logs/
+wandb/
+*.log
+
+# Checkpoints: the one pretrained ETTm1 Stage-1 checkpoint is committed
+# deliberately (force-added); everything else a run produces is not.
+*.ckpt
+!first_stage_checkpoints/14_otherdatasets_mse_simpletm_best/**/*.ckpt

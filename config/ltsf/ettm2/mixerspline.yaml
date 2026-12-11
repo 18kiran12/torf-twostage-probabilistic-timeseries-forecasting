@@ -1,0 +1,57 @@
+# lightning==2.3.0.dev0
+seed_everything: 1
+trainer:
+  accelerator: gpu
+  devices: 1
+  strategy: auto
+  max_epochs: 50
+  use_distributed_sampler: false
+  limit_train_batches: 100
+  log_every_n_steps: 1
+  default_root_dir: ./results
+  accumulate_grad_batches: 4
+model:
+  forecaster:
+    class_path: probts.model.forecaster.prob_forecaster.TORF
+    init_args:
+      exp_name: torf
+      save_path: results/torf
+      is_residual_prediction: true
+      loss_fn_name: flow
+      use_bias: false # keep false always (revin already doing the affine transformation)
+      odd_symmetric: true # if use odd spline or not.
+      flow_type: spline # realNVP
+      shared_layers: scaler # 'all', 'none', 'spline', 'scaler', 'mixer'
+      temperature: 1.0
+      kernel_factor: 8
+      d_model: 32 # simpletm params
+      wv: bior3.1 # simpletm params
+      geomattn_dropout: 0.0 # simpletm params
+      dropout: 0.2 # simpletm params
+      alpha: 1.0 # simpletm params geometric attention
+      first_stage_trained_path: first_stage_checkpoints/14_otherdatasets_mse_simpletm_best/ettm2_SimpleTM_mse_CTX96_PRED96_seed0_mse
+      num_flow_layers: 8
+      num_bins: 32
+      spline_bound: 5.0
+      flow_hidden_dim: 32
+      dequantize: false
+      use_lags: false
+      use_feat_idx_emb: false
+      use_time_feat: false
+      use_scaling: false
+  learning_rate: 0.0002651624678882141
+  weight_decay: 0.0024718221622167663
+  quantiles_num: 20
+  num_samples: 100
+data:
+  data_manager:
+    class_path: probts.data.data_manager.DataManager
+    init_args:
+      dataset: ettm2
+      split_val: true
+      scaler: standard # identity, standard, temporal
+      context_length: 96
+      prediction_length: 96
+  batch_size: 256
+  test_batch_size: 32
+  num_workers: 8

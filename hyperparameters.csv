@@ -1,0 +1,45 @@
+side,paper_name,dataset,config,data_path,freq,context_length,prediction_length,learning_rate,weight_decay,flow_hidden_dim,num_flow_layers,num_bins,kernel_factor
+ltsf,Electricity-L,electricity_ltsf,config/ltsf/electricity_ltsf/mixerspline.yaml,electricity/electricity.csv,H,96,96,0.0003151649793338644,1.4205261722372144e-06,128,8,16,8
+ltsf,Electricity-L,electricity_ltsf,config/ltsf/electricity_ltsf/mixerspline.yaml,electricity/electricity.csv,H,96,192,0.00013545217072040923,7.986810794201038e-06,32,8,4,8
+ltsf,Electricity-L,electricity_ltsf,config/ltsf/electricity_ltsf/mixerspline.yaml,electricity/electricity.csv,H,96,336,3.346087679638166e-05,0.00012366705188529263,128,8,8,4
+ltsf,Electricity-L,electricity_ltsf,config/ltsf/electricity_ltsf/mixerspline.yaml,electricity/electricity.csv,H,96,720,0.0001180866308605724,1.4840664851106333e-06,128,8,4,8
+ltsf,ETTh1-L,etth1,config/ltsf/etth1/mixerspline.yaml,ETT-small/ETTh1.csv,H,96,96,0.00021625572097705705,3.610107713635163e-06,64,2,16,4
+ltsf,ETTh1-L,etth1,config/ltsf/etth1/mixerspline.yaml,ETT-small/ETTh1.csv,H,96,192,0.0001080064297674138,1.2023527271263165e-05,64,2,16,16
+ltsf,ETTh1-L,etth1,config/ltsf/etth1/mixerspline.yaml,ETT-small/ETTh1.csv,H,96,336,0.00012367625311726768,6.518846138733353e-05,128,1,16,8
+ltsf,ETTh1-L,etth1,config/ltsf/etth1/mixerspline.yaml,ETT-small/ETTh1.csv,H,96,720,0.0007930068363254817,0.008591483946477803,256,0,32,16
+ltsf,ETTh2-L,etth2,config/ltsf/etth2/mixerspline.yaml,ETT-small/ETTh2.csv,H,96,96,4.2775892638773414e-05,0.00249319554664469,256,8,32,4
+ltsf,ETTh2-L,etth2,config/ltsf/etth2/mixerspline.yaml,ETT-small/ETTh2.csv,H,96,192,0.0009292019654199827,0.00011594964309788236,32,1,32,32
+ltsf,ETTh2-L,etth2,config/ltsf/etth2/mixerspline.yaml,ETT-small/ETTh2.csv,H,96,336,0.00036974344284950215,1.971294765492851e-05,64,1,16,8
+ltsf,ETTh2-L,etth2,config/ltsf/etth2/mixerspline.yaml,ETT-small/ETTh2.csv,H,96,720,3.1615992618564673e-06,0.00016739444224150277,512,8,4,16
+ltsf,ETTm1-L,ettm1,config/ltsf/ettm1/mixerspline.yaml,ETT-small/ETTm1.csv,min,96,96,0.0007152881715112684,0.007984259701009825,256,8,32,4
+ltsf,ETTm1-L,ettm1,config/ltsf/ettm1/mixerspline.yaml,ETT-small/ETTm1.csv,min,96,192,0.0007152881715112684,0.007984259701009825,256,8,32,4
+ltsf,ETTm1-L,ettm1,config/ltsf/ettm1/mixerspline.yaml,ETT-small/ETTm1.csv,min,96,336,3.087214694645022e-05,1.074096193085003e-06,512,8,32,4
+ltsf,ETTm1-L,ettm1,config/ltsf/ettm1/mixerspline.yaml,ETT-small/ETTm1.csv,min,96,720,0.00012367625311726768,6.518846138733353e-05,128,1,16,8
+ltsf,ETTm2-L,ettm2,config/ltsf/ettm2/mixerspline.yaml,ETT-small/ETTm2.csv,min,96,96,0.0002651624678882141,0.0024718221622167663,32,8,32,8
+ltsf,ETTm2-L,ettm2,config/ltsf/ettm2/mixerspline.yaml,ETT-small/ETTm2.csv,min,96,192,6.362921620478084e-05,0.0019956102794696238,256,8,16,8
+ltsf,ETTm2-L,ettm2,config/ltsf/ettm2/mixerspline.yaml,ETT-small/ETTm2.csv,min,96,336,6.659026155050707e-05,1.366891393607058e-06,256,8,16,16
+ltsf,ETTm2-L,ettm2,config/ltsf/ettm2/mixerspline.yaml,ETT-small/ETTm2.csv,min,96,720,1.594899262296883e-05,8.636834106745531e-06,128,8,16,8
+ltsf,Exchange-L,exchange_ltsf,config/ltsf/exchange_ltsf/mixerspline.yaml,exchange_rate/exchange_rate.csv,B,96,96,1.5845976541101416e-05,2.791359385797913e-06,512,4,8,32
+ltsf,Exchange-L,exchange_ltsf,config/ltsf/exchange_ltsf/mixerspline.yaml,exchange_rate/exchange_rate.csv,B,96,192,0.0009945911393063652,0.00819008932305864,256,0,32,16
+ltsf,Exchange-L,exchange_ltsf,config/ltsf/exchange_ltsf/mixerspline.yaml,exchange_rate/exchange_rate.csv,B,96,336,3.534120169260372e-05,1.8931359422030095e-06,512,4,4,32
+ltsf,Exchange-L,exchange_ltsf,config/ltsf/exchange_ltsf/mixerspline.yaml,exchange_rate/exchange_rate.csv,B,96,720,0.0004893727555349511,2.9528914353799858e-05,64,2,32,4
+ltsf,ILI-L,illness_ltsf,config/ltsf/illness_ltsf/mixerspline.yaml,illness/national_illness.csv,W,36,24,0.0009787394273482188,0.00028166866187963406,512,0,4,32
+ltsf,ILI-L,illness_ltsf,config/ltsf/illness_ltsf/mixerspline.yaml,illness/national_illness.csv,W,36,36,0.0009691897891421757,0.00040137682611810323,256,4,16,32
+ltsf,ILI-L,illness_ltsf,config/ltsf/illness_ltsf/mixerspline.yaml,illness/national_illness.csv,W,36,48,0.0009945911393063652,0.0004581484407268188,256,0,32,8
+ltsf,ILI-L,illness_ltsf,config/ltsf/illness_ltsf/mixerspline.yaml,illness/national_illness.csv,W,36,60,0.00037706481754523635,1.969424287875961e-06,32,8,32,8
+ltsf,Traffic-L,traffic_ltsf,config/ltsf/traffic_ltsf/mixerspline.yaml,traffic/traffic.csv,H,96,96,0.0003068185555455539,1.2971040637552479e-06,512,8,32,4
+ltsf,Traffic-L,traffic_ltsf,config/ltsf/traffic_ltsf/mixerspline.yaml,traffic/traffic.csv,H,96,192,0.0009691897891421757,0.00016739444224150277,32,4,32,32
+ltsf,Traffic-L,traffic_ltsf,config/ltsf/traffic_ltsf/mixerspline.yaml,traffic/traffic.csv,H,96,336,0.0003460406071934874,1.0417687302761459e-06,128,1,16,8
+ltsf,Traffic-L,traffic_ltsf,config/ltsf/traffic_ltsf/mixerspline.yaml,traffic/traffic.csv,H,96,720,0.000346,1.04e-06,128,1,16,8
+ltsf,Weather-L,weather_ltsf,config/ltsf/weather_ltsf/mixerspline.yaml,weather/weather.csv,min,96,96,0.0009603280939491861,0.0002373251500551282,256,8,16,8
+ltsf,Weather-L,weather_ltsf,config/ltsf/weather_ltsf/mixerspline.yaml,weather/weather.csv,min,96,192,0.0004893727555349511,2.9528914353799858e-05,64,2,32,4
+ltsf,Weather-L,weather_ltsf,config/ltsf/weather_ltsf/mixerspline.yaml,weather/weather.csv,min,96,336,0.0003816011387236885,0.00819008932305864,256,8,32,4
+ltsf,Weather-L,weather_ltsf,config/ltsf/weather_ltsf/mixerspline.yaml,weather/weather.csv,min,96,720,0.0002351288448159987,8.392861524556676e-06,32,2,32,8
+stsf,Electricity-S,electricity_nips,config/stsf/electricity_nips/mixerspline.yaml,<gluonts: electricity_nips>,H,24,24,0.00031815042170644825,0.008967381549523708,512,8,16,4
+stsf,ETTh1-S,etth1,config/stsf/etth1/mixerspline.yaml,ETT-small/ETTh1.csv,H,24,24,0.00034418404036816024,0.00024210224653523229,32,8,16,8
+stsf,ETTh2-S,etth2,config/stsf/etth2/mixerspline.yaml,ETT-small/ETTh2.csv,H,24,24,5.281009510098806e-05,0.0004858510526243278,512,8,16,8
+stsf,ETTm1-S,ettm1,config/stsf/ettm1/mixerspline.yaml,ETT-small/ETTm1.csv,min,24,24,0.0004128748123916518,0.00819008932305864,256,8,32,4
+stsf,ETTm2-S,ettm2,config/stsf/ettm2/mixerspline.yaml,ETT-small/ETTm2.csv,min,24,24,0.0007914837342701107,0.004845978305580157,256,8,32,4
+stsf,Exchange-S,exchange_rate_nips,config/stsf/exchange_rate_nips/mixerspline.yaml,<gluonts: exchange_rate_nips>,B,30,30,0.0009691897891421757,0.0007967684750487857,128,0,32,16
+stsf,Solar-S,solar_nips,config/stsf/solar_nips/mixerspline.yaml,<gluonts: solar_nips>,H,24,24,0.0006590084327544059,8.392861524556676e-06,32,2,32,4
+stsf,Traffic-S,traffic_nips,config/stsf/traffic_nips/mixerspline.yaml,<gluonts: traffic_nips>,H,24,24,0.00038704883371764323,0.009475151209646863,256,8,32,4
