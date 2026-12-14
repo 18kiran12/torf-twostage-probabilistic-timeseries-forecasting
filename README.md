@@ -48,7 +48,15 @@ run every command from the repository root so that `probts/` is importable
 
 ## Datasets
 
-Datasets are **not** shipped with this repository. Download them into `./datasets`:
+All datasets are taken **unchanged from [K²VAE](https://github.com/decisionintelligence/K2VAE)**
+(Wu et al., ICML 2025), i.e. the same pre-processed benchmark data, and are
+available from there:
+
+- [Google Drive](https://drive.google.com/drive/folders/1l0c4H57xYKKQQ5Tm7kd4C8M2nCepky-y?usp=sharing)
+- [Baidu Cloud](https://pan.baidu.com/s/1eyJvwnPx595nlJzYIzLAJA?pwd=0525)
+
+Datasets are **not** shipped with this repository. Download them from one of
+the links above and place them under `./datasets`, or use the helper script:
 
 ```bash
 bash scripts/prepare_datasets.sh ./datasets
