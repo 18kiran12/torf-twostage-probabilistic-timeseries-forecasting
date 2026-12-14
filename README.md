@@ -13,17 +13,6 @@ TORF is a two-stage probabilistic forecaster:
 - **Stage 1** (frozen): any point forecaster `f_theta1` (e.g. SimpleTM) supplies the conditional mean `Y_hat = f_theta1(X)`.
 - **Stage 2**: a conditional normalizing flow models the residual `epsilon = Y - Y_hat`, built from an odd, sign-preserving spline transform (**ROSS**) and a scale-only affine layer (**LSL**). Because every transform in the stack is strictly odd, `E[epsilon|X] = 0` holds by construction, so `Y_hat` is *exactly* the predictive mean — no sampling needed to obtain it.
 
-## Where the model lives
-
-| File | Contents |
-|---|---|
-| `probts/model/forecaster/prob_forecaster/torf.py` | `TORF` forecaster, `ContextEmbedding` (Eq. 6) |
-| `probts/model/nn/prob/spline.py` | `LSL` (Eq. 11–13), `ROSS`/`SplineNet` (Eq. 7–10), `TORFFlow` (Eq. 5, 7–14), `TORFMixtureFlow` (Eq. 26–30) |
-| `probts/model/nn/prob/rlspline.py` | rational-quadratic spline kernel |
-| `probts/model/nn/prob/RNVPFlow.py` | `RealNVPFlow`, the "w RealNVP" / "w OddRealNVP" ablations |
-| `probts/utils/evaluator.py` | CRPS, NMAE (`ND`), Energy Score |
-| `hyperparameters.csv` | tuned hyperparameters + data paths for all 44 dataset/horizon settings |
-
 Note: the TORF config files are still named `mixerspline.yaml` for historical
 reasons; their `class_path` points at the `TORF` class.
 
