@@ -55,24 +55,11 @@ available from there:
 - [Google Drive](https://drive.google.com/drive/folders/1l0c4H57xYKKQQ5Tm7kd4C8M2nCepky-y?usp=sharing)
 - [Baidu Cloud](https://pan.baidu.com/s/1eyJvwnPx595nlJzYIzLAJA?pwd=0525)
 
-Datasets are **not** shipped with this repository. Download them from one of
-the links above and place them under `./datasets`, or use the helper script:
 
 ```bash
 bash scripts/prepare_datasets.sh ./datasets
 ```
 
-Expected layout (see the `data_path` column of `hyperparameters.csv`):
-
-| Dataset | Path under `./datasets` |
-|---|---|
-| ETTh1/ETTh2/ETTm1/ETTm2 | `ETT-small/ETT{h1,h2,m1,m2}.csv` |
-| Electricity-L | `electricity/electricity.csv` |
-| Traffic-L | `traffic/traffic.csv` |
-| Exchange-L | `exchange_rate/exchange_rate.csv` |
-| Weather-L | `weather/weather.csv` |
-| ILI-L | `illness/national_illness.csv` |
-| `*_nips` (short-term) | fetched by GluonTS |
 
 ## Stage-1 checkpoints
 
@@ -174,103 +161,11 @@ Or via the convenience script, which wraps the same call:
 bash scripts/ettm1_L/04_torf_pretrained.sh
 ```
 
-The config already carries this setting's tuned hyperparameters
-(`learning_rate: 7.15e-4`, `weight_decay: 7.98e-3`, `flow_hidden_dim: 256`,
-`num_flow_layers: 8`, `num_bins: 32`, `kernel_factor: 4`). Note the config sets
-`seed_everything: 1`, so pass `--seed_everything` explicitly; the paper averages
-seeds `{0,1,2,3,4}`.
-
-### Where results land
-
-Under `<default_root_dir>/<dataset>_TORF_flow_CTX96_PRED96_seed<n>_flow/`:
-
-| Path | Contents |
-|---|---|
-| `horizons_results.csv` | per-horizon test metrics |
-| `summary.json` | full metric dump |
-| `ckpt/` | best checkpoint, selected by `val_CRPS` |
-| `logs/.../fit/config.yaml` | the resolved config for that run |
-
-To run a different horizon or dataset, see **Reproducing the paper** below —
-you will need the matching row from `hyperparameters.csv` and a Stage-1
-checkpoint for that setting.
-
-## Reproducing the paper
-
-1. **Hyperparameters.** `hyperparameters.csv` holds the Optuna-selected values
-   for all 44 dataset/horizon settings, taken from the appendix tables:
-   `learning_rate`, `weight_decay`, `flow_hidden_dim` (`C_hid`),
-   `num_flow_layers` (`K`), `num_bins` (`N_b`) and `kernel_factor` (`k_f`).
-   The Conv1D kernel size is not tuned directly; it is derived as
-   `k = floor(H / k_f) + 1`.
-
-   Each `config/<side>/<dataset>/mixerspline.yaml` is already set to the tuned
-   values **for the horizon it declares** (96 for long-term, 36 for ILI, 24 for
-   short-term, 30 for Exchange-S). For any other horizon, override the
-   hyperparameters from `hyperparameters.csv` on the command line, e.g.:
-
-   ```bash
-   python run_simple.py --config config/ltsf/ettm1/mixerspline.yaml \
-     --data.data_manager.init_args.prediction_length 336 \
-     --model.forecaster.init_args.num_flow_layers 8 \
-     --model.forecaster.init_args.num_bins 32 \
-     --model.forecaster.init_args.flow_hidden_dim 512 \
-     --model.forecaster.init_args.kernel_factor 4 \
-     --model.learning_rate 3.09e-05 --model.weight_decay 1.07e-06 \
-     --model.forecaster.init_args.first_stage_trained_path <your stage-1 run>
-   ```
-
-2. **Seeds.** Every selected configuration was retrained and evaluated with
-   five seeds `{0,1,2,3,4}`; the paper reports mean and standard deviation
-   across them. Use `--seed_everything <s>`.
-
-3. **Optimizer.** AdamW with the tabulated weight decay.
-
-4. **Epochs.** The configs set `max_epochs: 50` together with
-   `limit_train_batches: 100`, so one "epoch" is 100 batches rather than a full
-   pass over the data. Note that `scripts/*/04_torf_pretrained.sh` overrides
-   this to 30 epochs; the config value is what the shipped configuration
-   specifies, and the two have not been reconciled.
-
-5. **K = 0 settings.** Optuna selected `K = 0` for five settings (ETTh1-L
-   H=720, Exchange-L H=192, Exchange-S H=30, ILI-L H=24, ILI-L H=48). With
-   `K = 0` no ROSS block is applied and TORF provably reduces to a conditional
-   Gaussian, i.e. the MVE-2S baseline. This is expected, not a misconfiguration.
-
-## TORF variants
-
-Two `model.forecaster.init_args` flags select the Stage-2 transform family:
-
-| # | Variant | `flow_type` | `odd_symmetric` |
-|---|---|---|---|
-| 0 | **TORF** (default) | `spline` | `true` |
-| 1 | TORF w Spline (non-odd) | `spline` | `false` |
-| 2 | TORF w RealNVP (non-odd) | `realNVP` | `false` |
-| 3 | TORF w OddRealNVP | `realNVP` | `true` |
-| 4 | TORF w Mixture splines | `mix_of_spline` | `true` |
-
-Further ablation switches:
-
-| Ablation | Flag |
-|---|---|
-| TORF-1S (no two-stage decomposition) | `--model.forecaster.init_args.is_residual_prediction false` |
-| w/o CNN-ROSS (MLP instead of Conv1D SplineNet) | `--model.forecaster.init_args.mlp_network true` |
-| MVE-2S (equivalently, K=0) | `--model.forecaster.init_args.num_flow_layers 0` |
-
-These flags are read only by the `TORF` class (`mixerspline.yaml`); they are
-ignored by `simpletm`/`itransformer`/`k2vae`.
-
-The two `realNVP` variants are noticeably slower per batch than the
-spline-based ones, and can report very large NLL values for the first few
-steps before the scale parameters settle — normal for an under-trained
-affine-coupling flow, not a crash.
-
-
 ## Citation
 
 ```bibtex
 @inproceedings{madhusudhanan2027torf,
-  title     = {Two-stage Odd Residual Flows for Mean-Preserving Probabilistic
+  title     = {TORF : Two-stage Odd Residual Flows for Mean-Preserving Probabilistic
                Time Series Forecasting},
   author    = {Madhusudhanan, Kiran and Kl{\"o}tergens, Christian and
                Schmidt-Thieme, Lars and Yalavarthi, Vijaya Krishna},
